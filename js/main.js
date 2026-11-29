@@ -13,6 +13,19 @@ $$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 document.addEventListener('click',e=>{if(!e.target.closest('.nav'))setMenu(false)});
 
+// in-page links: scroll to the section but keep the address bar clean (no #home, #contact)
+const cleanUrl=()=>history.replaceState(null,'',location.pathname+location.search);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const t=document.getElementById(a.getAttribute('href').slice(1));
+  if(!t)return;
+  e.preventDefault();
+  if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+  t.focus({preventScroll:true});t.scrollIntoView();cleanUrl();
+});
+addEventListener('load',()=>{if(location.hash)cleanUrl()});
+
 // sliding indicator behind the active link (desktop)
 const ind=$('#ind');
 const moveInd=a=>{

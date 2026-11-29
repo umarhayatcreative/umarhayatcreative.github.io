@@ -2284,3 +2284,9 @@ footer li a:hover {
 @media (min-width: 1440px) {
   .fgiant { font-size: 128px }
 }
+
+/* sections focused by in-page links need no outline */
+section[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus {
+  outline: none
+}
