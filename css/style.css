@@ -171,8 +171,8 @@ header.scrolled .nav {
 }
 
 .logo .mark {
-  width: 36px;
-  height: 46px;
+  width: 28px;
+  height: 38px;
   color: var(--accent);
   display: grid;
   place-items: center;
