@@ -1591,6 +1591,16 @@ header.scrolled .nav {
   border-color: var(--accent)
 }
 
+.copy.wa {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1.15rem
+}
+
 .form {
   background: var(--card);
   border: 1px solid var(--line);
