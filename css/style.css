@@ -1026,7 +1026,7 @@ header.scrolled .nav {
 .tl-item:before {
   content: "";
   position: absolute;
-  left: -34px;
+  left: -37px;
   top: 38px;
   width: 13px;
   height: 13px;
