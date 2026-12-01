@@ -1074,6 +1074,19 @@ header.scrolled .nav {
   margin: 3px 0 10px
 }
 
+/* work mode: On-site / Hybrid / Remote */
+.tl-item .mode {
+  display: inline-block;
+  margin-left: 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 30px;
+  padding: 1px 10px;
+  font-size: .75rem;
+  font-weight: 600;
+  white-space: nowrap
+}
+
 .tl-item p {
   color: var(--muted);
   font-size: .96rem
