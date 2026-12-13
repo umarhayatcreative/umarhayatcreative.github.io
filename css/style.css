@@ -2303,3 +2303,82 @@ section[tabindex="-1"]:focus,
 main[tabindex="-1"]:focus {
   outline: none
 }
+
+/* project card: preview eye (bottom-left, mirrors the Behance button on the right) */
+.proj .eye {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(var(--bg-rgb), .85);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 9px 14px;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s
+}
+
+.proj .eye b {
+  font-weight: 600
+}
+
+.proj .eye:hover,
+.proj .eye:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+  outline: none
+}
+
+/* preview page */
+.pv-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(var(--bg-rgb), .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line)
+}
+
+.pv-bar h1 {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+.pv-bar a {
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-size: .85rem;
+  white-space: nowrap
+}
+
+.pv-bar a.pri {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink)
+}
+
+.pv-img {
+  display: block;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto
+}

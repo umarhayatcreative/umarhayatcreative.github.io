@@ -134,3 +134,21 @@ $('#inquiry').addEventListener('submit',e=>{
 
 // footer year
 const yr=$('#yr');if(yr)yr.textContent=new Date().getFullYear();
+
+// project cards: eye icon (bottom-left) opens the full preview on its own page
+$$('.proj').forEach(card=>{
+  const box=card.querySelector('.img'); if(!box)return;
+  const m=/url\(['"]?([^'")]+)['"]?\)/.exec(box.getAttribute('style')||''); if(!m)return;
+  const eye=document.createElement('span');
+  eye.className='eye'; eye.setAttribute('role','link'); eye.tabIndex=0;
+  eye.setAttribute('aria-label','Preview '+card.querySelector('h3').textContent);
+  eye.innerHTML='<i class="fas fa-eye"></i><b>Preview</b>';
+  const go=e=>{
+    e.preventDefault(); e.stopPropagation();
+    const q=new URLSearchParams({img:m[1],t:card.querySelector('h3').textContent});
+    window.open('preview.html?'+q,'_blank','noopener');
+  };
+  eye.addEventListener('click',go);
+  eye.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e)});
+  box.appendChild(eye);
+});
