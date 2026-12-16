@@ -145,7 +145,7 @@ $$('.proj').forEach(card=>{
   eye.innerHTML='<i class="fas fa-eye"></i><b>Preview</b>';
   const go=e=>{
     e.preventDefault(); e.stopPropagation();
-    const q=new URLSearchParams({img:m[1],t:card.querySelector('h3').textContent});
+    const q=new URLSearchParams({img:card.dataset.preview||m[1],t:card.querySelector('h3').textContent});
     window.open('preview.html?'+q,'_blank','noopener');
   };
   eye.addEventListener('click',go);
