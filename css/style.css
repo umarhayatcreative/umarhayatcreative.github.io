@@ -2382,3 +2382,55 @@ main[tabindex="-1"]:focus {
   max-width: 1400px;
   margin: 0 auto
 }
+
+/* live projects: websites and apps in two groups */
+.live {
+  display: grid;
+  gap: 26px
+}
+
+.live .lgrp {
+  display: grid;
+  gap: 14px
+}
+
+.live .lgrp b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap
+}
+
+.live .lgrp b i {
+  color: var(--accent);
+  font-size: .95rem
+}
+
+.live .lgrp b span {
+  font-family: var(--font-body);
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 3px 12px
+}
+
+.live .lrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px
+}
+
+.live .lrow a {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: .9rem;
+  transition: color .2s, border-color .2s, background .2s
+}
+
+.live .lrow a:hover {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), .08)
+}
