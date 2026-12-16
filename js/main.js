@@ -95,6 +95,7 @@ $('#copy').onclick=async function(){
 
 // form: counter, validation, email (via FormSubmit.co)
 const INQUIRY_EMAIL='umarhayatcreative@gmail.com';
+const FORM_ID='2c166bb7142534787035c41b04910d82'; // FormSubmit form key (keeps the email out of the request)
 $('#msg').addEventListener('input',e=>$('#cnt').textContent=e.target.value.length);
 $('#inquiry').addEventListener('submit',e=>{
   e.preventDefault();
@@ -111,7 +112,7 @@ $('#inquiry').addEventListener('submit',e=>{
   const show=(msg,fail)=>{box.textContent=msg;box.classList.toggle('fail',!!fail);box.style.display='block'};
   if(location.protocol==='file:'){show('This form only works when the site is opened over http/https (e.g. VS Code Live Server or the live website), not as a local file.',true);return}
   btn.disabled=true;btn.innerHTML='Sending… <i class="fas fa-spinner fa-spin"></i>';box.style.display='none';
-  fetch('https://formsubmit.co/ajax/'+INQUIRY_EMAIL,{
+  fetch('https://formsubmit.co/ajax/'+FORM_ID,{
     method:'POST',
     headers:{'Content-Type':'application/json',Accept:'application/json'},
     body:JSON.stringify({
